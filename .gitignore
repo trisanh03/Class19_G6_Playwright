@@ -10,3 +10,8 @@
 # Allure generated files 
 /allure-results/
 /allure-report/
+
+# macOS system files
+.DS_Store
+
+node_modules/
