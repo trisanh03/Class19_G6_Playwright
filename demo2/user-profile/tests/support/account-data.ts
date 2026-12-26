@@ -7,8 +7,8 @@ import data from '../data/profile.json';
 const directory = '.auth';
 const accountFile = join(directory, 'account.json');
 
-export function generatedPassword(special = '@') {
-  return 'Qa9' + special + randomBytes(8).toString('hex');
+export function generatedPassword(special = data.registration.passwordSpecial) {
+  return data.registration.passwordPrefix + special + randomBytes(8).toString('hex');
 }
 
 export function accountForRun() {
@@ -33,7 +33,7 @@ export function accountForRun() {
       password: generatedPassword(),
       fullName: data.registration.fullName,
       email: username + '@' + data.registration.emailDomain,
-      phone: '09' + randomInt(10000000, 100000000),
+      phone: data.registration.phonePrefix + randomInt(10000000, 100000000),
     },
     register: true,
   };

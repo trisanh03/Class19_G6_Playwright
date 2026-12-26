@@ -1,7 +1,11 @@
 {
   "registration": {
     "fullName": "Kiểm Thử Hồ Sơ",
-    "emailDomain": "example.com"
+    "emailDomain": "example.com",
+    "group": "GP01",
+    "phonePrefix": "09",
+    "passwordPrefix": "Qa9",
+    "passwordSpecial": "@"
   },
   "updates": [
     {

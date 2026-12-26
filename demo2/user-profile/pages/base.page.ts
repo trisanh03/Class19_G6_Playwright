@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { environment } from '../config/environment';
 
 export class BasePage {
   constructor(protected readonly page: Page) {}
@@ -16,7 +17,7 @@ export class BasePage {
       this.page.waitForResponse(
         reply => new URL(reply.url()).pathname.endsWith('/' + endpoint)
           && reply.request().method() === method,
-        { timeout: 15_000 },
+        { timeout: environment.timeouts.response },
       ),
       button.click(),
     ]);

@@ -1,0 +1,43 @@
+name: Demo2 User Profile
+
+on:
+  push:
+    branches:
+      - tong-khanh-linh/user-profile
+    paths:
+      - demo2/user-profile/**
+      - .github/workflows/demo2-user-profile.yml
+
+permissions:
+  contents: read
+
+jobs:
+  user-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: demo2/user-profile
+    env:
+      PROFILE_WORKERS: 2
+      PROFILE_TRACE: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: demo2/user-profile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo2-user-profile-report
+          path: |
+            demo2/user-profile/playwright-report/
+            demo2/user-profile/test-results/
+          if-no-files-found: warn
+          retention-days: 7

@@ -10,14 +10,30 @@ export default class StepReporter implements Reporter {
     writeFileSync(this.path, '');
   }
 
-  onStepEnd(test: TestCase, _result: TestResult, step: TestStep) {
+  onStepEnd(test: TestCase, result: TestResult, step: TestStep) {
     if (step.category === 'test.step') {
-      this.log({ test: test.title, step: step.title, status: step.error ? 'failed' : 'passed', durationMs: step.duration });
+      this.log({
+        test: test.title,
+        project: test.parent.project()?.name,
+        worker: result.workerIndex,
+        retry: result.retry,
+        step: step.title,
+        status: step.error ? 'failed' : 'passed',
+        durationMs: step.duration,
+      });
     }
   }
 
   onTestEnd(test: TestCase, result: TestResult) {
-    this.log({ test: test.title, status: result.status, durationMs: result.duration });
+    this.log({
+      test: test.title,
+      project: test.parent.project()?.name,
+      worker: result.workerIndex,
+      retry: result.retry,
+      status: result.status,
+      durationMs: result.duration,
+      annotations: result.annotations,
+    });
   }
 
   private log(event: object) {

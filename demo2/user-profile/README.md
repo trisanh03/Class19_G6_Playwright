@@ -14,9 +14,9 @@ npm run typecheck
 npx.cmd playwright test
 ```
 
-Mặc định, Playwright đăng ký một tài khoản học viên tổng hợp thuộc nhóm GP01 qua giao diện [Demo2](https://demo2.cybersoft.edu.vn/). Tài khoản có tên đăng nhập ngẫu nhiên. Có thể tạo `.env` từ `.env.example` để cấu hình URL, trình duyệt, chế độ headless và thời gian chờ. Playwright dùng Chromium mặc định. Nếu chọn Firefox hoặc WebKit, cài trình duyệt tương ứng bằng `npx playwright install <browser>`.
+Mặc định, Playwright đăng ký một tài khoản học viên QA theo nhóm trong tests/data/profile.json qua giao diện [Demo2](https://demo2.cybersoft.edu.vn/). Tài khoản có tên đăng nhập ngẫu nhiên. Có thể tạo `.env` từ `.env.example` để cấu hình URL, trình duyệt, chế độ headless và thời gian chờ. Playwright dùng Chromium mặc định. Nếu chọn Firefox hoặc WebKit, cài trình duyệt tương ứng bằng `npx playwright install <browser>`.
 
-Để dùng tài khoản đã có, điền đủ năm biến `PROFILE_*`. Dùng tài khoản QA riêng với họ tên, email và số điện thoại khớp hồ sơ thực tế. Bộ kiểm thử cập nhật hồ sơ và mật khẩu qua giao diện, sau đó thử khôi phục giá trị gốc. Chạy một worker vì các ca dùng chung tài khoản trong một lượt.
+Để dùng tài khoản đã có, điền đủ năm biến `PROFILE_*`. Dùng tài khoản QA riêng với họ tên, email và số điện thoại khớp hồ sơ thực tế. Bộ kiểm thử cập nhật hồ sơ và mật khẩu qua giao diện, sau đó thử khôi phục giá trị gốc. Khi dùng tài khoản cấu hình sẵn, chạy một worker. Với tài khoản tự tạo, đặt `PROFILE_WORKERS=2` trong `.env` để chạy song song. Mỗi worker xử lý hồ sơ có tài khoản QA riêng. Ca khách dùng tài khoản của bước thiết lập.
 
 | Lệnh | Mục đích |
 | --- | --- |
@@ -28,10 +28,10 @@ Mặc định, Playwright đăng ký một tài khoản học viên tổng hợp
 ## Cấu trúc
 
 - `pages/` chứa Page Object, bộ định vị và các thao tác qua giao diện. `BasePage` quản lý điều hướng và đồng bộ thao tác lưu với phản hồi.
-- `tests/account.setup.ts` chuẩn bị tài khoản. Fixture trong `tests/profile.spec.ts` đăng nhập trước từng ca bằng ngữ cảnh trình duyệt độc lập.
+- `tests/account.setup.ts` chuẩn bị tài khoản. Fixture trong `tests/support/profile-fixtures.ts` đăng nhập trước từng ca bằng ngữ cảnh trình duyệt độc lập.
 - `tests/profile.spec.ts`, `tests/profile-sections.spec.ts` và `tests/guest.spec.ts` chứa kịch bản và assertion. Các bước được ghi bằng `test.step`. Locator và assertion tự chờ theo Playwright.
 - `tests/data/profile.json` và `tests/data/profile-sections.json` chứa dữ liệu cập nhật, dữ liệu xác thực và khóa học mẫu.
-- `playwright.config.ts` cấu hình dự án, trình duyệt, timeout, báo cáo và ảnh chụp lỗi.
+- `playwright.config.ts` cấu hình dự án, báo cáo và ảnh chụp lỗi. `config/environment.ts` đọc URL, trình duyệt, số worker, chế độ headless và timeout từ môi trường.
 
 ## Phạm vi và Google Sheets
 
@@ -44,6 +44,10 @@ Mặc định, Playwright đăng ký một tài khoản học viên tổng hợp
 
 ## Báo cáo và demo
 
-- Báo cáo HTML nằm ở `playwright-report/index.html`. Mở ca lỗi để xem các bước, assertion và ảnh chụp tự động. Nhật ký từng bước nằm ở `test-results/steps.jsonl`.
+- Báo cáo HTML nằm ở `playwright-report/index.html`. Mở ca lỗi để xem các bước, assertion và ảnh chụp tự động. Nhật ký từng bước nằm ở `test-results/steps.jsonl` và ghi cả project, worker, lượt thử và ghi chú trạng thái. Trace được giữ khi lỗi đối với tài khoản tự tạo trên máy. Đặt `PROFILE_TRACE=false` để tắt trace.
 - Trong buổi demo, chạy nhóm smoke trước. Sau đó mở báo cáo toàn bộ để minh họa ca cập nhật còn dữ liệu sau khi tải lại và ca xác thực có lỗi.
 - Hồ sơ nộp cùng nhóm gồm Google Sheets test case, repository công khai của nhóm chứa mã nguồn và slide thuyết trình chung. Khi đưa mã lên repository, giữ `.env`, `.auth/`, báo cáo và ảnh chụp chạy thử ở ngoài Git vì chúng có thể chứa dữ liệu tài khoản.
+
+## GitHub Actions
+
+Workflow `.github/workflows/demo2-user-profile.yml` chạy khi push thay đổi thuộc User Profile lên nhánh `tong-khanh-linh/user-profile`. Workflow cài dependency, kiểm tra TypeScript, chạy Chromium với hai worker và lưu báo cáo cùng log kể cả khi test thất bại. CI tắt trace để báo cáo tải lên không chứa nội dung mạng của phiên QA. Các kết quả Failed đã biết trên Demo2 vẫn hiển thị trong workflow.

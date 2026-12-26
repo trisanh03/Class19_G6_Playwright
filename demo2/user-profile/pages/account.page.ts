@@ -18,7 +18,7 @@ export class AccountPage extends BasePage {
   readonly signInLink = this.page.getByRole('link', { name: 'Đăng nhập', exact: true });
   readonly registrationNotice = this.page.getByText('Đăng kí thành công', { exact: true });
 
-  async register(account: Account) {
+  async register(account: Account, group: string) {
     await this.open('/login');
     await this.page.locator('#signUp').click();
     await this.registerPanel.locator('[name="taiKhoan"]').fill(account.username);
@@ -26,7 +26,7 @@ export class AccountPage extends BasePage {
     await this.registerPanel.locator('[name="hoTen"]').fill(account.fullName);
     await this.registerPanel.locator('[name="email"]').fill(account.email);
     await this.registerPanel.locator('[name="soDT"]').fill(account.phone);
-    await this.registerPanel.locator('[name="maNhom"]').selectOption('GP01');
+    await this.registerPanel.locator('[name="maNhom"]').selectOption(group);
     return this.submitForm(
       this.registerPanel.getByRole('button', { name: 'Đăng ký', exact: true }),
       'DangKy',

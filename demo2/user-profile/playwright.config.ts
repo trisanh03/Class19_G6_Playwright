@@ -1,39 +1,27 @@
 import { defineConfig } from '@playwright/test';
-import { config } from 'dotenv';
-
-config({ quiet: true });
-
-const browserName = process.env.BROWSER || 'chromium';
-if (browserName !== 'chromium' && browserName !== 'firefox' && browserName !== 'webkit') {
-  throw new Error('BROWSER phải là chromium, firefox hoặc webkit.');
-}
-
-function timeout(name: string, fallback: number) {
-  const value = Number(process.env[name] || fallback);
-  if (!Number.isSafeInteger(value) || value <= 0) {
-    throw new Error(name + ' phải là số nguyên dương.');
-  }
-  return value;
-}
+import { environment } from './config/environment';
 
 export default defineConfig({
   testDir: './tests',
-  workers: 1,
-  timeout: timeout('TEST_TIMEOUT_MS', 45_000),
-  expect: { timeout: timeout('EXPECT_TIMEOUT_MS', 8_000) },
+  workers: environment.workers,
+  fullyParallel: environment.workers > 1,
+  forbidOnly: Boolean(process.env.CI),
+  timeout: environment.timeouts.test,
+  expect: { timeout: environment.timeouts.expect },
   reporter: [
     ['list', { printSteps: true }],
     ['html', { open: 'never' }],
     ['./tests/support/step-reporter.ts'],
   ],
   use: {
-    baseURL: process.env.BASE_URL || 'https://demo2.cybersoft.edu.vn',
-    browserName,
-    headless: process.env.HEADLESS !== 'false',
+    baseURL: environment.baseURL,
+    browserName: environment.browser,
+    headless: environment.headless,
     viewport: { width: 1440, height: 900 },
     screenshot: 'only-on-failure',
-    actionTimeout: 10_000,
-    navigationTimeout: 18_000,
+    trace: environment.trace ? 'retain-on-failure' : 'off',
+    actionTimeout: environment.timeouts.action,
+    navigationTimeout: environment.timeouts.navigation,
   },
   projects: [
     { name: 'guest', testMatch: 'guest.spec.ts', dependencies: ['account'] },
