@@ -1,0 +1,15 @@
+{
+  "skills": ["html", "css", "js", "react"],
+  "statistics": ["Giờ học", "Điểm tổng", "Buổi học", "Cấp độ", "Học lực", "Bài tập"],
+  "unsavedName": "Họ Tên Chưa Lưu",
+  "closeEditor": [
+    { "id": "USER-UPDATE-07", "title": "Đóng biểu mẫu bằng nút Đóng mà không lưu", "control": "button" },
+    { "id": "USER-UPDATE-08", "title": "Đóng biểu mẫu bằng dấu × mà không lưu", "control": "icon" }
+  ],
+  "course": {
+    "path": "/chitiet/000123456",
+    "title": "Khóa học mớifđahb",
+    "matchedSearch": "Khóa học",
+    "unmatchedSearch": "__qa_khong_khop_khoa_hoc__"
+  }
+}
