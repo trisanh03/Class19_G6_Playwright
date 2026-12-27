@@ -1,7 +1,0 @@
-[2026-12-27 16:30:25] [INFO] TEST STARTED: LOGOUT_03 - Nút Đăng xuất hiển thị trực tiếp trên header không cần hover
-[2026-12-27 16:30:25] [INFO] Test ID: 68b4c1a99ac3ce3ed9d6-cb0b35b2dae01fa5d7fc | Worker: 0
-[2026-12-27 16:30:26] [INFO] Opening URL: /login
-[2026-12-27 16:30:27] [INFO] Navigation completed: /login
-[2026-12-27 16:30:29] [INFO] TEST STATUS: passed
-[2026-12-27 16:30:29] [INFO] Test duration: 4036 ms
-[2026-12-27 16:30:29] [INFO] TEST FINISHED

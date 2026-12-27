@@ -1,7 +1,0 @@
-[2026-12-27 16:29:16] [INFO] TEST STARTED: LOGIN_14 - Gửi form Đăng nhập bằng phím Enter
-[2026-12-27 16:29:16] [INFO] Test ID: 231ca1f0f4db3e4958c3-8443c487c836922f1877 | Worker: 1
-[2026-12-27 16:29:17] [INFO] Opening URL: /login
-[2026-12-27 16:29:18] [INFO] Navigation completed: /login
-[2026-12-27 16:29:20] [INFO] TEST STATUS: passed
-[2026-12-27 16:29:20] [INFO] Test duration: 4114 ms
-[2026-12-27 16:29:20] [INFO] TEST FINISHED

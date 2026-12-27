@@ -1,8 +1,0 @@
-[2026-12-27 16:29:14] [INFO] TEST STARTED: LOGIN_12 - Chuyển từ form Đăng nhập sang form Đăng ký
-[2026-12-27 16:29:14] [INFO] Test ID: 231ca1f0f4db3e4958c3-6e43b59103843fedf878 | Worker: 1
-[2026-12-27 16:29:14] [INFO] Opening URL: /login
-[2026-12-27 16:29:15] [INFO] Navigation completed: /login
-[2026-12-27 16:29:15] [INFO] Click switch to Register button
-[2026-12-27 16:29:15] [INFO] TEST STATUS: passed
-[2026-12-27 16:29:15] [INFO] Test duration: 1299 ms
-[2026-12-27 16:29:15] [INFO] TEST FINISHED
