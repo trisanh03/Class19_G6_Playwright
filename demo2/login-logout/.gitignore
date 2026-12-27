@@ -1,0 +1,5 @@
+node_modules/
+logs/
+allure-results/
+playwright-report/
+test-results/

@@ -1,0 +1,42 @@
+{
+  "invalidLoginCases": [
+    {
+      "tcId": "LOGIN_02",
+      "label": "Tài khoản không tồn tại",
+      "account": "khong_ton_tai_99999"
+    },
+    {
+      "tcId": "LOGIN_03",
+      "label": "Sai mật khẩu",
+      "password": "SaiMatKhau@999"
+    },
+    {
+      "tcId": "LOGIN_07",
+      "label": "Tài khoản chứa khoảng trắng",
+      "account": "user name 123"
+    },
+    {
+      "tcId": "LOGIN_08",
+      "label": "Tài khoản chứa ký tự đặc biệt",
+      "account": "user@#$%!"
+    }
+  ],
+  "emptyLoginCases": [
+    {
+      "tcId": "LOGIN_04",
+      "label": "Bỏ trống Tài khoản",
+      "account": ""
+    },
+    {
+      "tcId": "LOGIN_05",
+      "label": "Bỏ trống Mật khẩu",
+      "password": ""
+    },
+    {
+      "tcId": "LOGIN_06",
+      "label": "Bỏ trống cả Tài khoản và Mật khẩu",
+      "account": "",
+      "password": ""
+    }
+  ]
+}

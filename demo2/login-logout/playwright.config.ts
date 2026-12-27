@@ -1,4 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
+import { config } from "./config";
+
+const browserMap = {
+  chromium: devices["Desktop Chrome"],
+  firefox: devices["Desktop Firefox"],
+  webkit: devices["Desktop Safari"],
+};
 
 /**
  * Read environment variables from file.
@@ -13,7 +20,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   //test timeout: tong thoi gian chay cua 1 test
-  timeout: 180_000,
+  timeout: config.testTimeout,
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -35,9 +42,10 @@ export default defineConfig({
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    actionTimeout: 10_000,
+    actionTimeout: config.actionTimeout,
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: "https://demo2.cybersoft.edu.vn",
+    baseURL: config.baseURL, 
+    headless: config.headless,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
@@ -47,8 +55,8 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: config.browser,
+      use: { ...browserMap[config.browser] },
     },
 
     // {

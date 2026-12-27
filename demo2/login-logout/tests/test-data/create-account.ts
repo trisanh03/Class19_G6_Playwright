@@ -1,4 +1,6 @@
 import { Browser } from "@playwright/test";
+import { config } from "../../config";
+import { randomInt } from "crypto";
 
 export type TestAccount = {
   account: string;
@@ -6,13 +8,13 @@ export type TestAccount = {
 };
 
 export async function registerNewAccount( browser: Browser): Promise<TestAccount> {
-  const randomNum = Math.floor(100000 + Math.random() * 900000);
+  const randomNum = randomInt(100000, 1000000);
   const account = `usr${randomNum}`;
   const password = "Password@123";
 
   const page = await browser.newPage();
   try {
-    await page.goto("https://demo2.cybersoft.edu.vn/login");
+    await page.goto(config.baseURL + "/login");
     await page.locator("#signUp").click();
 
     await page.locator('.sign-up-container input[name="taiKhoan"]').fill(account);
