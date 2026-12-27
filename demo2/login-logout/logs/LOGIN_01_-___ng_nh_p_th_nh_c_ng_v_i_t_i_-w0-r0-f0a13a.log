@@ -1,0 +1,7 @@
+[2026-12-27 16:28:42] [INFO] TEST STARTED: LOGIN_01 - Đăng nhập thành công với tài khoản hợp lệ
+[2026-12-27 16:28:42] [INFO] Test ID: 231ca1f0f4db3e4958c3-762a3767bc26a0b60316 | Worker: 0
+[2026-12-27 16:28:43] [INFO] Opening URL: /login
+[2026-12-27 16:28:43] [INFO] Navigation completed: /login
+[2026-12-27 16:28:46] [INFO] TEST STATUS: passed
+[2026-12-27 16:28:46] [INFO] Test duration: 4302 ms
+[2026-12-27 16:28:46] [INFO] TEST FINISHED

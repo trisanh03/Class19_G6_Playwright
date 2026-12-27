@@ -1,0 +1,7 @@
+[2026-12-27 16:28:48] [INFO] TEST STARTED: LOGIN_03 - Đăng nhập thất bại (Sai mật khẩu)
+[2026-12-27 16:28:48] [INFO] Test ID: 231ca1f0f4db3e4958c3-d947652b1e8377031c86 | Worker: 0
+[2026-12-27 16:28:49] [INFO] Opening URL: /login
+[2026-12-27 16:28:50] [INFO] Navigation completed: /login
+[2026-12-27 16:28:50] [INFO] TEST STATUS: passed
+[2026-12-27 16:28:50] [INFO] Test duration: 1566 ms
+[2026-12-27 16:28:50] [INFO] TEST FINISHED

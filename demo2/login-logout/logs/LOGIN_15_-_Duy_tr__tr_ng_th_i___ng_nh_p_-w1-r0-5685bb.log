@@ -1,0 +1,7 @@
+[2026-12-27 16:29:21] [INFO] TEST STARTED: LOGIN_15 - Duy trì trạng thái đăng nhập sau khi tải lại trang
+[2026-12-27 16:29:21] [INFO] Test ID: 231ca1f0f4db3e4958c3-2b5c68214e25de43e573 | Worker: 1
+[2026-12-27 16:29:22] [INFO] Opening URL: /login
+[2026-12-27 16:29:25] [INFO] Navigation completed: /login
+[2026-12-27 16:29:28] [INFO] TEST STATUS: passed
+[2026-12-27 16:29:28] [INFO] Test duration: 7361 ms
+[2026-12-27 16:29:28] [INFO] TEST FINISHED

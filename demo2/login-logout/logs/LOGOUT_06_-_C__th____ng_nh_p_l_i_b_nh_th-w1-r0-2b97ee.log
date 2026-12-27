@@ -1,0 +1,7 @@
+[2026-12-27 16:30:49] [INFO] TEST STARTED: LOGOUT_06 - Có thể đăng nhập lại bình thường sau khi đăng xuất
+[2026-12-27 16:30:49] [INFO] Test ID: 68b4c1a99ac3ce3ed9d6-2c1198c13b90aecd44f9 | Worker: 1
+[2026-12-27 16:30:50] [INFO] Opening URL: /login
+[2026-12-27 16:30:53] [INFO] Navigation completed: /login
+[2026-12-27 16:30:59] [INFO] TEST STATUS: passed
+[2026-12-27 16:30:59] [INFO] Test duration: 10116 ms
+[2026-12-27 16:30:59] [INFO] TEST FINISHED

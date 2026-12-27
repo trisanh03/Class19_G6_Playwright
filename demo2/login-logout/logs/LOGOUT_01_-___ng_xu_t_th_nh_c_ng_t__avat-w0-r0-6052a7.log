@@ -1,0 +1,7 @@
+[2026-12-27 16:30:15] [INFO] TEST STARTED: LOGOUT_01 - Đăng xuất thành công từ avatar trên thanh header
+[2026-12-27 16:30:15] [INFO] Test ID: 68b4c1a99ac3ce3ed9d6-d1aa0d7c9b213d3eccc1 | Worker: 0
+[2026-12-27 16:30:16] [INFO] Opening URL: /login
+[2026-12-27 16:30:16] [INFO] Navigation completed: /login
+[2026-12-27 16:30:20] [INFO] TEST STATUS: passed
+[2026-12-27 16:30:20] [INFO] Test duration: 4640 ms
+[2026-12-27 16:30:20] [INFO] TEST FINISHED

@@ -1,0 +1,7 @@
+[2026-12-27 16:30:44] [INFO] TEST STARTED: LOGOUT_05 - Duy trì trạng thái đã đăng xuất sau khi tải lại trang
+[2026-12-27 16:30:44] [INFO] Test ID: 68b4c1a99ac3ce3ed9d6-20726a97876dfbad76d3 | Worker: 1
+[2026-12-27 16:30:45] [INFO] Opening URL: /login
+[2026-12-27 16:30:46] [INFO] Navigation completed: /login
+[2026-12-27 16:30:49] [INFO] TEST STATUS: passed
+[2026-12-27 16:30:49] [INFO] Test duration: 4774 ms
+[2026-12-27 16:30:49] [INFO] TEST FINISHED
