@@ -10,10 +10,10 @@ export abstract class BasePage {
   ) {}
 
   async open(url: string = this.urlPath) {
-    this.logger.info(`Opening URL: ${url}`);
+    this.logger.info(`Đang mở địa chỉ: ${url}`);
 
     await this.page.goto(url);
 
-    this.logger.info(`Navigation completed: ${url}`);
+    this.logger.info(`Đã tải xong trang: ${url}`);
   }
 }

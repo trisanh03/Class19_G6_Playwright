@@ -12,11 +12,11 @@ export class CommonDialog {
   }
 
   async getDialogMessage(): Promise<string> {
-    this.logger.info("Get dialog message");
+    this.logger.info("Đang lấy nội dung hộp thoại");
 
     const message = await this.dialogMessage.innerText();
 
-    this.logger.info(`Dialog message: ${message}`);
+    this.logger.info(`Nội dung hộp thoại: ${message}`);
 
     return message;
   }

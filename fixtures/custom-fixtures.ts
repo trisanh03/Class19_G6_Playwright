@@ -20,26 +20,47 @@ type MyFixtures = {
 export const test = base.extend<MyFixtures>({
   logger: async ({ page }, use, testInfo) => {
     const { logger, logFile } = createTestLogger(testInfo);
+    const logMainFrameNavigation = (frame: import("@playwright/test").Frame) => {
+      if (frame === page.mainFrame()) {
+        logger.info(`Trang đã chuyển đến: ${frame.url()}`);
+      }
+    };
+    const logPageError = (error: Error) => {
+      logger.error(`Lỗi JavaScript trên trang: ${error.stack || error.message}`);
+    };
+
+    page.on("framenavigated", logMainFrameNavigation);
+    page.on("pageerror", logPageError);
 
     try {
-      logger.info(`TEST STARTED: ${testInfo.title}`);
+      logger.info(`========== BẮT ĐẦU KIỂM THỬ: ${testInfo.title} ==========`);
       logger.info(
-        `Test ID: ${testInfo.testId} | Worker: ${testInfo.workerIndex}`,
+        `Mã kiểm thử: ${testInfo.testId} | Luồng chạy: ${testInfo.workerIndex}`,
       );
 
       await use(logger);
     } finally {
       const failed =
         testInfo.status === "failed" || testInfo.status === "timedOut";
+      const statusLabels = {
+        passed: "ĐẠT",
+        failed: "THẤT BẠI",
+        timedOut: "QUÁ THỜI GIAN",
+        skipped: "BỎ QUA",
+        interrupted: "BỊ GIÁN ĐOẠN",
+      };
 
-      logger.info(`TEST STATUS: ${testInfo.status}`);
-      logger.info(`Test duration: ${testInfo.duration} ms`);
+      const status = testInfo.status
+        ? statusLabels[testInfo.status]
+        : "CHƯA XÁC ĐỊNH";
+      logger.info(`KẾT QUẢ KIỂM THỬ: ${status}`);
+      logger.info(`Thời gian chạy: ${testInfo.duration} ms`);
 
       for (const error of testInfo.errors) {
+        logger.error("Chi tiết lỗi kiểm thử:");
         logger.error(error.stack || error.message);
       }
 
-      
       if (failed && !page.isClosed()) {
         try {
           const screenshot = await page.screenshot({
@@ -51,19 +72,20 @@ export const test = base.extend<MyFixtures>({
             contentType: "image/png",
           });
 
-          logger.info("Failure screenshot attached to Allure");
+          logger.info("Đã đính kèm ảnh chụp lỗi vào báo cáo");
         } catch (error) {
           logger.error(
-            `Failed to capture screenshot: ${
+            `Không thể chụp màn hình lỗi: ${
               error instanceof Error ? error.message : String(error)
             }`,
           );
         }
       }
 
-      logger.info("TEST FINISHED");
+      logger.info("KẾT THÚC KIỂM THỬ");
+      page.off("framenavigated", logMainFrameNavigation);
+      page.off("pageerror", logPageError);
 
-     
       await new Promise<void>((resolve, reject) => {
         logger.once("finish", resolve);
         logger.once("error", reject);

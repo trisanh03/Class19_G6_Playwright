@@ -13,15 +13,16 @@ export class HomePage extends CommonPage {
   }
 
   async open() {
-    this.logger.info(`Opening URL: ${this.urlPath}`);
+    this.logger.info(`BƯỚC: Mở trang chủ ${this.urlPath}`);
     await this.page.goto(this.urlPath, { waitUntil: "domcontentloaded" });
-    this.logger.info(`Navigation completed: ${this.urlPath}`);
+    this.logger.info(`Đã mở trang chủ: ${this.urlPath}`);
   }
 
   async searchCourses(keyword: string) {
-    this.logger.info(`Search courses: ${keyword}`);
+    this.logger.info(`BƯỚC: Tìm khóa học với từ khóa "${keyword}"`);
     await this.searchInput.fill(keyword);
     await this.searchInput.press("Enter");
     await this.page.waitForURL("**/timkiem/**");
+    this.logger.info(`Đã tải kết quả tìm kiếm: ${this.page.url()}`);
   }
 }

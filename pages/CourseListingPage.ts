@@ -23,16 +23,27 @@ export class CourseListingPage extends CommonPage {
   }
 
   async open() {
-    this.logger.info(`Opening course listing: ${this.urlPath}`);
+    this.logger.info(`BƯỚC: Mở danh sách khóa học ${this.urlPath}`);
     await this.page.goto(this.urlPath, { waitUntil: "domcontentloaded" });
     await this.page.getByRole("heading", { name: "Danh sách khóa học" }).waitFor();
-    this.logger.info(`Course listing opened: ${this.urlPath}`);
+    await this.courseCards.first().waitFor({ state: "visible" });
+    this.logger.info(
+      `Danh sách đã mở, có ${await this.courseCards.count()} thẻ khóa học`,
+    );
   }
 
   async goToPage(pageNumber: number) {
-    this.logger.info(`Navigate to course listing page ${pageNumber}`);
+    this.logger.info(`BƯỚC: Chuyển đến trang danh sách số ${pageNumber}`);
     await this.pagination
       .getByRole("button", { name: `Page ${pageNumber}`, exact: true })
       .click();
+    await this.pagination
+      .getByRole("button", {
+        name: `Page ${pageNumber} is your current page`,
+      })
+      .waitFor();
+    this.logger.info(
+      `Đã mở trang ${pageNumber}, có ${await this.courseCards.count()} thẻ khóa học`,
+    );
   }
 }

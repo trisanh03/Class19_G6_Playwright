@@ -23,32 +23,32 @@ export class RegisterPage extends CommonPage {
   }
 
   async enterAccount(account: string) {
-    this.logger.info("Enter account");
+    this.logger.info("Đang nhập tài khoản");
     await this.accountInput.fill(account);
   }
 
   async enterPassword(password: string) {
-    this.logger.info("Enter password");
+    this.logger.info("Đang nhập mật khẩu");
     await this.passwordInput.fill(password);
   }
 
   async confirmPassword(password: string) {
-    this.logger.info("Enter confirmPassword");
+    this.logger.info("Đang xác nhận mật khẩu");
     await this.confirmPasswordInput.fill(password);
   }
 
   async enterFullName(fullname: string) {
-    this.logger.info("Enter username");
+    this.logger.info("Đang nhập họ tên");
     await this.fullNameInput.fill(fullname);
   }
 
   async enterEmail(email: string) {
-    this.logger.info("Enter email");
+    this.logger.info("Đang nhập email");
     await this.emailInput.fill(email);
   }
 
   async clickRegister() {
-    this.logger.info("Click Register button");
+    this.logger.info("Đang nhấn nút đăng ký");
     await this.registerButton.click();
   }
 }

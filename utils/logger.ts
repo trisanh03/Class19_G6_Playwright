@@ -4,8 +4,35 @@ import fs from "fs";
 import { randomUUID } from "crypto";
 import type { TestInfo } from "@playwright/test";
 
+const runId = new Date().toISOString().replace(/[:.]/g, "-");
+let cleanedRunId: string | undefined;
+
+function cleanPreviousLogs(logRoot: string) {
+  const runFolderPattern = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/;
+  const legacyLogPattern = /-w\d+-r\d+-[a-f0-9]{6}\.log$/i;
+
+  for (const entry of fs.readdirSync(logRoot, { withFileTypes: true })) {
+    const entryPath = path.join(logRoot, entry.name);
+
+    if (entry.isDirectory() && runFolderPattern.test(entry.name)) {
+      if (entry.name !== runId) {
+        fs.rmSync(entryPath, { recursive: true, force: true });
+      }
+    } else if (entry.isFile() && legacyLogPattern.test(entry.name)) {
+      fs.unlinkSync(entryPath);
+    }
+  }
+}
+
 export function createTestLogger(testInfo: TestInfo) {
-  const logDir = path.resolve(process.cwd(), "logs");
+  const logRoot = path.resolve(process.cwd(), "logs");
+  if (cleanedRunId !== runId) {
+    fs.mkdirSync(logRoot, { recursive: true });
+    cleanPreviousLogs(logRoot);
+    cleanedRunId = runId;
+  }
+
+  const logDir = path.join(logRoot, runId);
 
   fs.mkdirSync(logDir, { recursive: true });
 
