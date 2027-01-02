@@ -5,12 +5,16 @@ import { createTestLogger } from "../utils/logger";
 import { RegisterPage } from "../pages/RegisterPage";
 import { LoginPage } from "../pages/LoginPage";
 import { CommonDialog } from "../dialogs/CommonDialog";
+import { HomePage } from "../pages/HomePage";
+import { CourseListingPage } from "../pages/CourseListingPage";
 
 type MyFixtures = {
   logger: Logger;
   registerPage: RegisterPage;
   loginPage: LoginPage;
   commonDialog: CommonDialog;
+  homePage: HomePage;
+  courseListingPage: CourseListingPage;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -85,6 +89,14 @@ export const test = base.extend<MyFixtures>({
 
   commonDialog: async ({ page, logger }, use) => {
     await use(new CommonDialog(page, logger));
+  },
+
+  homePage: async ({ page, logger }, use) => {
+    await use(new HomePage(page, logger));
+  },
+
+  courseListingPage: async ({ page, logger }, use) => {
+    await use(new CourseListingPage(page, logger));
   },
 });
 
