@@ -1,0 +1,51 @@
+{
+  "blog": {
+    "path": "/blog",
+    "link": "Blog",
+    "heading": "Blog",
+    "categories": [
+      "Front-end / Mobile apps",
+      "UI / UX / Design",
+      "BACK-END",
+      "Thư viện",
+      "Chia sẻ người trong nghề",
+      "Châm ngôn IT",
+      "Chủ đề khác"
+    ],
+    "articleTitle": "Thời gian và động lực",
+    "more": "Xem thêm"
+  },
+  "events": {
+    "path": "/sukien",
+    "link": "Sự kiện",
+    "heading": "Sự kiện công nghệ lớn nhất 2021",
+    "subheading": "Sự kiện công nghệ dành cho startup",
+    "countdown": [
+      "Ngày",
+      "giờ",
+      "phút",
+      "giây"
+    ],
+    "actions": [
+      "Tham gia",
+      "Tìm hiểu thêm"
+    ],
+    "details": [
+      {
+        "id": "DEMO2-EVENT-03",
+        "name": "Sự kiện Sale Cuối Năm",
+        "path": "/sukien/lastYear"
+      },
+      {
+        "id": "DEMO2-EVENT-04",
+        "name": "Sự kiện Giáng sinh",
+        "path": "/sukien/Noel"
+      },
+      {
+        "id": "DEMO2-EVENT-05",
+        "name": "Sự kiện Noel",
+        "path": "/sukien/Noel"
+      }
+    ]
+  }
+}

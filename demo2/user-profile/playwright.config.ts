@@ -26,6 +26,7 @@ export default defineConfig({
   projects: [
     { name: 'guest', testMatch: 'guest.spec.ts', dependencies: ['account'] },
     { name: 'account', testMatch: 'account.setup.ts' },
+    { name: 'public-content', testMatch: 'public-content.spec.ts' },
     { name: 'user-profile', testMatch: ['profile.spec.ts', 'profile-sections.spec.ts'], dependencies: ['account'] },
   ],
 });
