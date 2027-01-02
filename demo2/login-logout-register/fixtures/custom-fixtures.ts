@@ -3,11 +3,13 @@ import type { Logger } from "winston";
 import fs from "fs";
 import { createTestLogger } from "../utils/logger";
 import { LoginPage } from "../pages/LoginPage";
+import { RegisterPage } from "../pages/RegisterPage";
 import { CommonDialog } from "../dialogs/CommonDialog";
 
 type MyFixtures = {
   logger: Logger;
   loginPage: LoginPage;
+  registerPage: RegisterPage;
   commonDialog: CommonDialog;
 };
 
@@ -33,7 +35,6 @@ export const test = base.extend<MyFixtures>({
         logger.error(error.stack || error.message);
       }
 
-      
       if (failed && !page.isClosed()) {
         try {
           const screenshot = await page.screenshot({
@@ -57,7 +58,6 @@ export const test = base.extend<MyFixtures>({
 
       logger.info("TEST FINISHED");
 
-     
       await new Promise<void>((resolve, reject) => {
         logger.once("finish", resolve);
         logger.once("error", reject);
@@ -75,6 +75,10 @@ export const test = base.extend<MyFixtures>({
 
   loginPage: async ({ page, logger }, use) => {
     await use(new LoginPage(page, logger));
+  },
+
+   registerPage: async ({ page, logger }, use) => {
+    await use(new RegisterPage(page, logger));
   },
 
   commonDialog: async ({ page, logger }, use) => {

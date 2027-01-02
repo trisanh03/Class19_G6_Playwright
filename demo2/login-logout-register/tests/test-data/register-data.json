@@ -1,0 +1,224 @@
+{
+  "defaultValidUser": {
+    "accountPrefix": "usr",
+    "fullName": "Nguyễn Văn An",
+    "password": "Password@123",
+    "emailDomain": "gmail.com",
+    "phonePrefix": "0901",
+    "groupCode": "GP01"
+  },
+  "expectedGroupOptions": [
+    "GP01",
+    "GP02",
+    "GP03",
+    "GP04",
+    "GP05",
+    "GP06",
+    "GP07",
+    "GP08",
+    "GP09",
+    "GP010"
+  ],
+  "emptyRegisterCases": [
+    {
+      "tcId": "REGISTER_04",
+      "field": "account",
+      "label": "Bỏ trống Tài khoản",
+      "expectedMessage": "Tài khoản không được để trống"
+    },
+    {
+      "tcId": "REGISTER_05",
+      "field": "fullName",
+      "label": "Bỏ trống Họ tên",
+      "expectedMessage": "Tên không được để trống"
+    },
+    {
+      "tcId": "REGISTER_06",
+      "field": "password",
+      "label": "Bỏ trống Mật khẩu",
+      "expectedMessage": "Mật khẩu không được để trống"
+    },
+    {
+      "tcId": "REGISTER_07",
+      "field": "email",
+      "label": "Bỏ trống Email",
+      "expectedMessage": "Email không được để trống"
+    },
+    {
+      "tcId": "REGISTER_08",
+      "field": "phone",
+      "label": "Bỏ trống Số điện thoại",
+      "expectedMessage": "Số điện thoại không được để trống"
+    }
+  ],
+  "invalidRegisterCases": [
+    {
+      "tcId": "REGISTER_13",
+      "field": "account",
+      "label": "Tài khoản quá ít kí tự (\"a\")",
+      "value": "a",
+      "expectedMessage": "Tài khoản quá ít kí tự"
+    },
+    {
+      "tcId": "REGISTER_13",
+      "field": "account",
+      "label": "Tài khoản quá 16 kí tự (\"testaccount1234567\")",
+      "value": "testaccount1234567",
+      "expectedMessage": "Tài khoản quá 16 kí tự"
+    },
+    {
+      "tcId": "REGISTER_13",
+      "field": "account",
+      "label": "Tài khoản chứa khoảng trắng (\"user 01\")",
+      "value": "user 01",
+      "expectedMessage": null
+    },
+    {
+      "tcId": "REGISTER_13",
+      "field": "account",
+      "label": "Tài khoản chứa kí tự đặc biệt (\"user@#\")",
+      "value": "user@#",
+      "expectedMessage": null
+    },
+    {
+      "tcId": "REGISTER_13",
+      "field": "account",
+      "label": "Tài khoản chứa emoji (\"user😀\")",
+      "value": "user😀",
+      "expectedMessage": null
+    },
+    {
+      "tcId": "REGISTER_14",
+      "field": "fullName",
+      "label": "Họ tên chứa số và kí tự đặc biệt (\"Nguyễn123@\")",
+      "value": "Nguyễn123@",
+      "expectedMessage": "Chỉ nhập kí tự chữ"
+    },
+    {
+      "tcId": "REGISTER_14",
+      "field": "fullName",
+      "label": "Họ tên chỉ chứa số (\"123456\")",
+      "value": "123456",
+      "expectedMessage": "Chỉ nhập kí tự chữ"
+    },
+    {
+      "tcId": "REGISTER_14",
+      "field": "fullName",
+      "label": "Họ tên chỉ chứa kí tự đặc biệt (\"@#$%^&\")",
+      "value": "@#$%^&",
+      "expectedMessage": "Chỉ nhập kí tự chữ"
+    },
+    {
+      "tcId": "REGISTER_14",
+      "field": "fullName",
+      "label": "Họ tên chứa emoji (\"Nguyễn Văn An😀\")",
+      "value": "Nguyễn Văn An😀",
+      "expectedMessage": "Chỉ nhập kí tự chữ"
+    },
+    {
+      "tcId": "REGISTER_15",
+      "field": "password",
+      "label": "Mật khẩu dưới độ dài tối thiểu (\"Ab1@\")",
+      "value": "Ab1@",
+      "expectedMessage": "Mật khẩu phải ít nhất 8 kí tự gồm chữ, số, và kí tự đặc biệt"
+    },
+    {
+      "tcId": "REGISTER_15",
+      "field": "password",
+      "label": "Mật khẩu thiếu chữ hoa (\"ab1234@\")",
+      "value": "ab1234@",
+      "expectedMessage": "Mật khẩu phải ít nhất 8 kí tự gồm chữ, số, và kí tự đặc biệt"
+    },
+    {
+      "tcId": "REGISTER_15",
+      "field": "password",
+      "label": "Mật khẩu thiếu chữ thường (\"AB1234@\")",
+      "value": "AB1234@",
+      "expectedMessage": "Mật khẩu phải ít nhất 8 kí tự gồm chữ, số, và kí tự đặc biệt"
+    },
+    {
+      "tcId": "REGISTER_15",
+      "field": "password",
+      "label": "Mật khẩu thiếu số (\"Abcdef@\")",
+      "value": "Abcdef@",
+      "expectedMessage": "Mật khẩu phải ít nhất 8 kí tự gồm chữ, số, và kí tự đặc biệt"
+    },
+    {
+      "tcId": "REGISTER_15",
+      "field": "password",
+      "label": "Mật khẩu thiếu kí tự đặc biệt (\"Abc1234\")",
+      "value": "Abc1234",
+      "expectedMessage": "Mật khẩu phải ít nhất 8 kí tự gồm chữ, số, và kí tự đặc biệt"
+    },
+    {
+      "tcId": "REGISTER_15",
+      "field": "password",
+      "label": "Mật khẩu chứa emoji (\"Abc123😀\")",
+      "value": "Abc123😀",
+      "expectedMessage": "Mật khẩu phải ít nhất 8 kí tự gồm chữ, số, và kí tự đặc biệt"
+    },
+    {
+      "tcId": "REGISTER_16",
+      "field": "email",
+      "label": "Email thiếu domain (\"abc@\")",
+      "value": "abc@",
+      "expectedMessage": "Email không hợp lệ"
+    },
+    {
+      "tcId": "REGISTER_16",
+      "field": "email",
+      "label": "Email thiếu @ (\"abcgmail.com\")",
+      "value": "abcgmail.com",
+      "expectedMessage": "Email không hợp lệ"
+    },
+    {
+      "tcId": "REGISTER_16",
+      "field": "email",
+      "label": "Email thiếu local part (\"@gmail.com\")",
+      "value": "@gmail.com",
+      "expectedMessage": "Email không hợp lệ"
+    },
+    {
+      "tcId": "REGISTER_16",
+      "field": "email",
+      "label": "Email chứa khoảng trắng (\"abc def@gmail.com\")",
+      "value": "abc def@gmail.com",
+      "expectedMessage": "Email không hợp lệ"
+    },
+    {
+      "tcId": "REGISTER_16",
+      "field": "email",
+      "label": "Email chứa emoji (\"abc😀@gmail.com\")",
+      "value": "abc😀@gmail.com",
+      "expectedMessage": "Email không hợp lệ"
+    },
+    {
+      "tcId": "REGISTER_17",
+      "field": "phone",
+      "label": "Số điện thoại dưới 10 số (\"090199789\")",
+      "value": "090199789",
+      "expectedMessage": "Số điện thoại chưa đúng định dạng"
+    },
+    {
+      "tcId": "REGISTER_17",
+      "field": "phone",
+      "label": "Số điện thoại trên 10 số (\"09019978981\")",
+      "value": "09019978981",
+      "expectedMessage": "Số điện thoại chưa đúng định dạng"
+    },
+    {
+      "tcId": "REGISTER_17",
+      "field": "phone",
+      "label": "Số điện thoại chứa chữ cái (\"090123abc4\")",
+      "value": "090123abc4",
+      "expectedMessage": "Số điện thoại chưa đúng định dạng"
+    },
+    {
+      "tcId": "REGISTER_17",
+      "field": "phone",
+      "label": "Số điện thoại chứa kí tự đặc biệt (\"090123@#$\")",
+      "value": "090123@#$",
+      "expectedMessage": "Số điện thoại chưa đúng định dạng"
+    }
+  ]
+}
